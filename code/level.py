@@ -8,7 +8,7 @@ from pygame import Surface, Rect
 from pygame.font import Font
 
 from code.Const import C_WHITE, WIN_HEIGHT, MENU_OPTION, EVENT_ENEMY, SPAWN_TIME, C_GREEN, C_CYAN, EVENT_TIMEOUT, \
-    TIMEOUT_STEP, TIMEOUT_LEVEL
+    TIMEOUT_STEP, TIMEOUT_LEVEL, LEVEL_TARGET_SCORE
 from code.EntityMediator import EntityMediator
 from code.enemy import Enemy
 from code.entity import Entity
@@ -18,7 +18,7 @@ from code.player import Player
 
 class Level:
     def __init__(self, window: Surface, name: str, game_mode: str, player_score: list[int]):
-        self.timeout = TIMEOUT_LEVEL  # 20 segundos
+        # self.timeout = TIMEOUT_LEVEL
         self.window = window
         self.name = name
         self.game_mode = game_mode
@@ -35,7 +35,9 @@ class Level:
         pygame.time.set_timer(EVENT_TIMEOUT, TIMEOUT_STEP)
 
     def run(self, player_score: list[int]):
+        target_score = LEVEL_TARGET_SCORE[self.name]
         pygame.mixer_music.load(f'./assets/{self.name}.mp3')
+        pygame.mixer.music.set_volume(0.3)
         pygame.mixer_music.play(-1)
         clock = pygame.time.Clock()
         while True:
@@ -58,15 +60,28 @@ class Level:
                 if event.type == EVENT_ENEMY:
                     choice = random.choice(('Enemy1', 'Enemy2'))
                     self.entity_list.append(EntityFactory.get_entity(choice))
-                if event.type == EVENT_TIMEOUT:
-                    self.timeout -= TIMEOUT_STEP
-                    if self.timeout == 0:
-                        for ent in self.entity_list:
-                            if isinstance(ent, Player) and ent.name == 'Player1':
-                                player_score[0] = ent.score
-                            if isinstance(ent, Player) and ent.name == 'Player2':
-                                player_score[1] = ent.score
-                        return True
+                # if event.type == EVENT_TIMEOUT: Mudei a condição de encerramento.
+                    # self.timeout -= TIMEOUT_STEP
+                    # if self.timeout == 0:
+                    #    for ent in self.entity_list:
+                    #        if isinstance(ent, Player) and ent.name == 'Player1':
+                    #            player_score[0] = ent.score
+                    #        if isinstance(ent, Player) and ent.name == 'Player2':
+                    #           player_score[1] = ent.score
+                level_completed = False
+                for ent in self.entity_list:
+                    if isinstance(ent, Player) and ent.score >= target_score:
+                        level_completed = True
+                        break
+
+                    # 2. Se alguém atingiu, salva o score de TODOS os jogadores vivos antes de sair
+                if level_completed:
+                    for ent in self.entity_list:
+                        if ent.name == 'Player1':
+                            player_score[0] = ent.score
+                        elif ent.name == 'Player2':
+                            player_score[1] = ent.score
+                    return True
 
                 found_player = False
                 for ent in self.entity_list:
@@ -79,7 +94,7 @@ class Level:
 
 
             # printed text
-            self.level_text(14, f'{self.name} - Timeout: {self.timeout / 1000 : .1f}s', C_WHITE, (10, 5))
+            self.level_text(14, f'{self.name} - Meta: {target_score} pts', C_WHITE, (10, 5))
             self.level_text(14, f'fps: {clock.get_fps() :.0f}', C_WHITE, (10, WIN_HEIGHT - 35))
             self.level_text(14, f'entidades: {len(self.entity_list)}', C_WHITE, (10, WIN_HEIGHT - 20))
             pygame.display.flip()

@@ -24,16 +24,16 @@ class Score:
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             self.score_text(48, 'YOU WOOOON!!!', C_ORANGE, SCORE_POS['Title'])
+            text = 'Your name, Player1 (ABCD):'
+            score = player_score[0]
             if game_mode == MENU_OPTION[0]:
                 score = player_score[0]
-                text = 'Your name, Player1 (ABCD):'
             if game_mode == MENU_OPTION[1]:
                 score = (player_score[0] + player_score[1]) / 2
                 text = 'Your name, Team (ABCD):'
             if game_mode == MENU_OPTION[2]:
                 if player_score[0] >= player_score[1]:
                     score = player_score[0]
-                    text = 'Your name, Player1 (ABCD):'
                 else:
                     score = player_score[1]
                     text = 'Your name, Player2 (ABCD):'

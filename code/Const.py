@@ -63,8 +63,8 @@ ENTITY_HEALTH = {
 ENTITY_SHOT_DELAY = {
     'Player1': 20,
     'Player2': 15,
-    'Enemy1': 100,
-    'Enemy2': 200,
+    'Enemy1': 70,
+    'Enemy2': 90,
 }
 
 ENTITY_DAMAGE = {
@@ -83,7 +83,7 @@ ENTITY_DAMAGE = {
     'Player1': 1,
     'Player1Shot': 25,
     'Player2': 1,
-    'Player2Shot': 20,
+    'Player2Shot': 25,
     'Enemy1': 1,
     'Enemy1Shot': 20,
     'Enemy2': 1,
@@ -113,6 +113,12 @@ ENTITY_SCORE = {
     'Enemy2Shot': 0,
 }
 
+# L
+LEVEL_TARGET_SCORE = {
+    'Level1': 500,  # Precisa de 500 pontos para passar da fase 1
+    'Level2': 1200, # Precisa de 1200 pontos para vencer o jogo na fase 2
+}
+
 # P
 PLAYER_KEY_UP = {'Player1': pygame.K_UP,
                  'Player2': pygame.K_w}
@@ -139,7 +145,7 @@ SPAWN_TIME = 4000
 
 # T
 TIMEOUT_STEP = 100
-TIMEOUT_LEVEL = 10000
+TIMEOUT_LEVEL = 20000 #Condição Original - mudei para meta de pontuação Level Score
 
 # W
 WIN_WIDTH = 576
